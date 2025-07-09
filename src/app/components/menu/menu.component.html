@@ -1,0 +1,43 @@
+<div class="search-box mb-3">
+    <input type="text" placeholder="Search Product..." />
+    <img class="search-icon" src="icons/magnifier.png" alt="search-icon">
+</div>
+
+
+<div class="badge-filter mb-3 mt-4 d-flex flex-wrap justify-content-end gap-2">
+    <span class="badge badge-light border d-flex align-items-center" *ngFor="let filter of ProductType"
+        (click)="FilterProductByType(filter.name)">
+        <img [src]="filter.image" alt="{{ filter.name }}" width="16" height="16" class="mr-1"
+            style="margin-right: 6px" />
+        {{ filter.name }}
+    </span>
+</div>
+
+<div *ngFor="let Product of Products; let i = index">
+    <div class="section-title">{{Product?.ProductName}}</div>
+    <div class="food-item d-flex justify-content-between flex-wrap align-items-start">
+        <div class="food-details pr-2">
+            <img src="icons/record-button.png" alt="icon" width="16" height="16" class="mr-1">
+            <div class="font-weight-bold h6 mb-1">{{Product?.ProductCatagory?.catagoryname}}</div>
+            <div class="text-muted font-weight-bold h5 mb-1">₹{{Product?.costumerPrice.toFixed(2)}}</div>
+            <div class="text-muted small font-weight-bold h5">
+                <ng-container *ngFor="let subcatagory of Product?.ProductCatagory?.subcatagorylists; let last = last">
+                    {{ subcatagory?.Subname }}<span *ngIf="!last">, </span>
+                </ng-container>
+            </div>
+        </div>
+
+        <div class="text-center mt-2 mt-md-0" style="margin-right: 15px;">
+            <img class="food-img" [src]="Product.image[0]" alt="butter chicken" />
+            <div class="btn-wrapper">
+                <button class="add-btn">ADD</button>
+                <div class="options-text" *ngIf="Product?.variantCount > 0">Options available</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<button class="menu-btn">
+    <!-- <img src="icons/open-book.png" alt=".." class="menu-icon"> -->
+    MENU</button>
