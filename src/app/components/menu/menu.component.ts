@@ -1,10 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ApiserviceService } from '../../Service/ApiService/apiservice.service';
-
+import { FormControl, ReactiveFormsModule } from '@angular/forms'
+import { debounceTime, distinctUntilChanged } from 'rxjs';
 @Component({
   selector: 'app-menu',
-  imports: [CommonModule],
+  imports: [CommonModule, ReactiveFormsModule],
   standalone: true,
   templateUrl: './menu.component.html',
   styleUrl: './menu.component.scss'
@@ -20,9 +21,11 @@ export class MenuComponent implements OnInit {
   ]
   Products: any[] = [];
   producttype: string = '';
-
+  productname: string = '';
+  SearchQuery = new FormControl();
   ngOnInit(): void {
     this.FetchMenu();
+    this.instantSearch();
   }
 
   FetchMenu() {
@@ -54,4 +57,38 @@ export class MenuComponent implements OnInit {
       },
     })
   }
+
+
+  instantSearch() {
+    this.SearchQuery.valueChanges.pipe(
+      debounceTime(300),
+      distinctUntilChanged()).subscribe(
+        search => {
+          const trimmedquery = search.trim();
+          if (trimmedquery.length > 1) {
+            this.SearchProduct(trimmedquery)
+          } else {
+            this.FetchMenu()
+          }
+        }
+      )
+
+  }
+
+  SearchProduct(Query: string) {
+    this.productname = Query;
+    this.ApiService.SearchProductByname(this.productname).subscribe({
+      next: (response) => {
+        if (response?.success) {
+          this.Products = response.data;
+        } else {
+          console.error("API response was not successful:", response)
+
+        }
+      }, error: (error) => {
+        console.error("Error fetching products:", error)
+      }
+    })
+  }
+
 }
