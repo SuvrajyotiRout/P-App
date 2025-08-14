@@ -12,3 +12,68 @@
     height: 30px;
     line-height: 1;
 }
+
+.quantity{
+  height: 30px;
+  border: 1px solid black;
+  border-radius: 25%;  
+}
+.modal-bottom {
+    position: absolute;
+    bottom: 0;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 100%;
+    left: 0;
+    right: 0;
+}
+
+.color {
+    background-color: #99c43e;
+    color: white;
+
+}
+
+.price {
+    color: #99c43e;
+}
+
+
+.loader-wrapper {
+    height: 24px;
+    /* Match text height */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+
+// .quantity-container {
+//   border: 1px solid black;
+//   border-radius: 10px;
+//   width: 120px;
+//   height: 35px;
+//   background-color: #ffffff;
+//   padding: 0 5px;
+// }
+
+// .qty-btn {
+//   background-color: #28a745;
+//   color: white;
+//   border: none;
+//   font-weight: bold;
+//   width: 25px;
+//   height: 25px;
+//   border-radius: 50%;
+//   font-size: 18px;
+//   display: flex;
+//   align-items: center;
+//   justify-content: center;
+// }
+
+// .qty-value {
+//   font-size: 16px;
+//   font-weight: 500;
+// }
+

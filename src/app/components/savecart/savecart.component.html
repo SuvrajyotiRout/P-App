@@ -1,0 +1,12 @@
+<div *ngIf="isLoading$ | async" class="bottom-modal d-flex justify-content-around align-items-center p-2 px-3">
+    <div class="d-flex align-items-center gap-2">
+        <img src="icons/shop.png" alt="shop" class="shop-icon" />
+        <div class="d-flex flex-column">
+            <div class="fw-semibold">Biriyanzoo</div>
+            <a href="#" class="text-decoration-underline small">View Full Menu</a>
+        </div>
+    </div>
+    <button class="btn btn-success px-3">
+        {{ itemCount }} Item(s) Checkout
+    </button>
+</div>

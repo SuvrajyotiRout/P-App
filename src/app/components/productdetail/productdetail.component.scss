@@ -1,0 +1,75 @@
+.responsive-modal-dialog {
+  position: absolute;
+  bottom: 0;
+  margin: 0 auto;
+  width: 100%;
+  max-width: none;
+}
+
+@media (min-width: 768px) {
+  .responsive-modal-dialog {
+    position: relative !important;
+    margin: 1.75rem auto; 
+    top: 20%;
+    bottom: auto !important;
+    width: auto;
+    max-width: 550px; 
+  }
+}
+
+.TEST{
+    height: 20px;
+    background: rgb(234, 232, 238);
+    width: 65%;
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.2); 
+//   border-radius: 4px; 
+}
+
+.modal-content {
+  position: relative;
+}
+
+.custom-text-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 18px;
+  font-weight: bold;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  line-height: 1;
+  color: #000;
+  z-index: 1055;
+  cursor: pointer;
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+  background-image: none; 
+  width: 2rem;
+  height: 2rem;
+  background-color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.carousel-control-prev-icon::after,
+.carousel-control-next-icon::after {
+  content: '';
+  display: inline-block;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-top: 2px solid black;
+  border-right: 2px solid black;
+}
+
+.carousel-control-prev-icon::after {
+  transform: rotate(-135deg);
+}
+
+.carousel-control-next-icon::after {
+  transform: rotate(45deg);
+}

@@ -20,4 +20,16 @@ export class ApiserviceService {
     const params = new HttpParams().set('productname', productname);
     return this.http.post(`${this.BASE_URL}/filter`, null, { params })
   }
+
+  GetProductById(_id: string): Observable<any> {
+    return this.http.get(`${this.BASE_URL}/add/${_id}`)
+  }
+
+  AddToCart(payload: any): Observable<any> {
+    return this.http.post(`${this.BASE_URL}/addtocart`, payload)
+  }
+
+  GetProductDetails(_id: string): Observable<any> {
+    return this.http.get(`${this.BASE_URL}/details/${_id}`)
+  }
 }

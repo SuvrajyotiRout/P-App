@@ -13,8 +13,8 @@
     </span>
 </div>
 
-<div *ngFor="let Product of Products; let i = index">
-    <div class="section-title">{{Product?.ProductName}}</div>
+<!-- <div *ngFor="let Product of Products; let i = index">
+    <div class="section-title">{{Product?.MenuLabel[0]?.name}}</div>
     <div class="food-item d-flex justify-content-between flex-wrap align-items-start">
         <div class="food-details pr-2">
             <img src="icons/record-button.png" alt="icon" width="16" height="16" class="mr-1">
@@ -30,14 +30,61 @@
         <div class="text-center mt-2 mt-md-0" style="margin-right: 15px;">
             <img class="food-img" [src]="Product.image[0]" alt="butter chicken" />
             <div class="btn-wrapper">
-                <button class="add-btn">ADD</button>
+                <button class="add-btn" (click)="opencart(Product._id)">ADD</button>
                 <div class="options-text" *ngIf="Product?.variantCount > 0">Options available</div>
+            </div>
+        </div>
+    </div>
+</div> -->
+
+
+<div *ngFor="let Product of Products; let i = index">
+    <div class="section-title" [attr.id]="'section-' + i">{{Product?.menuLabel}}</div>
+    <div *ngFor="let P of Product.products; let i = index"
+        class="food-item d-flex justify-content-between flex-wrap align-items-start">
+        <div class="food-details pr-2">
+            <img src="icons/record-button.png" alt="icon" width="16" height="16" class="mr-1">
+            <div class="font-weight-bold h6 mb-1">{{P?.ProductName}}</div>
+            <div class="text-muted font-weight-bold h5 mb-1">₹{{P?.costumerPrice.toFixed(2)}}</div>
+            <div class="text-muted small font-weight-bold h5">
+                {{ P?.ShortDescription?.length > 10 ? (P.ShortDescription | slice:0:20) + '…' : P.ShortDescription }}
+            </div>
+        </div>
+
+        <div class="text-center mt-2 mt-md-0" style="margin-right: 15px;">
+            <img class="food-img" [src]="P.image[0] || 'icons/gallery.png'" alt="No Image"
+                (click)="openProductDetails(P._id)" />
+            <div class="btn-wrapper">
+                <button class="add-btn" (click)="opencart(P._id)">ADD</button>
+                <div class="options-text" *ngIf="P?.variantCount > 0">Options available</div>
             </div>
         </div>
     </div>
 </div>
 
+<div *ngIf="noResultsFound" class="no-results text-center mt-4">
+    <img src="icons/out-of-stock.png" alt="No items" width="80" />
+    <p class="mt-2 text-muted">No items found.</p>
+</div>
 
-<button class="menu-btn">
-    <!-- <img src="icons/open-book.png" alt=".." class="menu-icon"> -->
-    MENU</button>
+
+
+<div *ngIf="isMenuOpen" class="menu-dropdown">
+    <div *ngFor="let category of filterCategories" (click)="filterCategory(category)">
+        {{ category }}
+    </div>
+</div>
+
+<button class="menu-btn" (click)="toggleMenu()">
+    <img src="icons/book.png" alt="icon" class="menu-icon" />
+    MENU
+</button>
+
+
+
+
+
+
+<app-cart />
+<app-savecart />
+<app-productdetail />

@@ -51,14 +51,18 @@
  .section-title {
      font-weight: 600;
      font-size: 18px;
-     margin-top: 1rem;
+     //  margin-top: 0.5rem;
      margin-bottom: 0.75rem;
      margin-left: 10px;
+     padding: 1rem 0;
+
+     border-bottom: 3px dashed #ccc;
+
  }
 
  .food-item {
-     border-top: 3px dashed #ccc;
-     padding: 1rem 0;
+     padding: 0.5rem 0;
+
      display: flex;
      justify-content: space-between;
      /* tighter spacing */
@@ -73,13 +77,13 @@
      height: 90px;
      //  border-radius: 12px;
      object-fit: cover;
+     cursor: pointer;
  }
 
  .food-details {
      flex-grow: 1;
      margin-left: 10px;
      max-width: calc(100% - 110px);
-     /* prevent text from pushing the image */
      word-break: break-word;
  }
 
@@ -104,23 +108,65 @@
      text-align: center;
  }
 
+ /* Wrapper holds both dropdown and button */
  .menu-btn {
-     background-color: #000;
-     color: #fff;
-     border-radius: 25px;
-     padding: 4px 18px;
-     font-size: 14px;
      position: fixed;
      bottom: 16px;
      left: 50%;
      transform: translateX(-50%);
+     background-color: #050505;
+     color: #fff;
+     border-radius: 25px;
+     padding: 6px 18px;
+     font-size: 14px;
      border: none;
      display: flex;
      align-items: center;
      gap: 8px;
+     z-index: 10;
  }
 
- .menu-btn .menu-icon {
-     height: 18px;
-     width: 18px;
+ .menu-icon {
+     width: 20px;
+     height: 20px;
+     object-fit: contain;
+ }
+
+ /* Dropdown appears above the fixed button */
+ .menu-dropdown {
+     position: fixed;
+     bottom: 64px;
+     left: 50%;
+     transform: translateX(-50%);
+     background-color: #ffffff;
+     border: 1px solid #ddd;
+     border-radius: 12px;
+     padding: 10px 12px;
+     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+     z-index: 9;
+     width: max-content;
+     max-width: 90vw;
+ }
+
+ .menu-dropdown>div {
+     padding: 6px 12px;
+     cursor: pointer;
+     white-space: nowrap;
+     font-size: 15px;
+     color: #000;
+     border-radius: 6px;
+ }
+
+ .menu-dropdown>div:hover {
+     background-color: #f0f0f0;
+ }
+
+ .no-results {
+     text-align: center;
+     color: #888;
+     font-size: 1.1rem;
+
+     img {
+         opacity: 0.5;
+     }
  }
